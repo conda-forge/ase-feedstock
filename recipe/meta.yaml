@@ -14,7 +14,7 @@ source:
 
 build:
   noarch: python
-  number: 0
+  number: 1
   script: {{ PYTHON }} -m pip install . -vv
   entry_points:
     - ase=ase.cli.main:main
@@ -34,18 +34,20 @@ requirements:
     - matplotlib-base
     - numpy
     - scipy
+    - typing_extensions
 
 test:
   requires:
     - pytest
     - pytest-mock
     - python {{ python_min }}
+    - pip
   imports:
     - ase
   commands:
     - export DISPLAY=""   # [not win]
     - ase test
-
+    - pip check
 
 about:
   home: https://gitlab.com/ase/ase
