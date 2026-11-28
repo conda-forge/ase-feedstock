@@ -1,7 +1,6 @@
 {% set name = "ase" %}
-{% set version = "3.29.0" %}
-{% set sha256 = "ef4e2caa38169e3fbbc4164764a060d1877a6692519a4bed82521328eeb0d9aa" %}
-{% set python_min = "3.10" %}
+{% set version = "3.30.0" %}
+{% set sha256 = "59e1b1e5aa208775a6eb845d4d163450015fa7390851f3e7b73dee020cd830ff" %}
 
 package:
   name: {{ name|lower }}
@@ -9,12 +8,12 @@ package:
 
 source:
   fn: {{ name }}-{{ version }}.tar.gz
-  url: https://pypi.org/packages/source/{{ name[0] }}/{{ name }}/{{ name }}-{{ version }}.tar.gz
+  url: https://files.pythonhosted.org/packages/source/{{ name[0] }}/{{ name }}/{{ name }}-{{ version }}.tar.gz
   sha256: {{ sha256 }}
 
 build:
   noarch: python
-  number: 1
+  number: 0
   script: {{ PYTHON }} -m pip install . -vv
   entry_points:
     - ase=ase.cli.main:main
