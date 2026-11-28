@@ -1,7 +1,6 @@
 {% set name = "ase" %}
 {% set version = "3.30.0" %}
 {% set sha256 = "59e1b1e5aa208775a6eb845d4d163450015fa7390851f3e7b73dee020cd830ff" %}
-{% set python_min = "3.10" %}
 
 package:
   name: {{ name|lower }}
